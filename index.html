@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Office Tea Tracker</title>
+    <style>
+        
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: #e9ecef;  
+}
+
+ 
+.container {
+    max-width: 800px;
+    margin: auto;
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    text-align: center;
+    color: #007bff;
+    margin-bottom: 30px;
+    font-size: 2em;
+}
+
+h2 {
+    color: #343a40;
+    border-bottom: 2px solid #007bff; 
+    padding-bottom: 8px;
+    margin-top: 25px;
+    font-size: 1.5em;
+}
+
+ 
+form, .section {
+    margin-bottom: 30px;
+    padding: 20px;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    background-color: #f8f9fa;  
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+ 
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #495057;
+}
+
+input[type="date"], input[type="number"] {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ced4da;
+    border-radius: 5px;
+    box-sizing: border-box;
+    transition: border-color 0.3s;
+}
+
+input:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    outline: none;
+}
+
+ 
+button {
+    width: 100%;
+    padding: 10px 15px;
+    margin-bottom: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+ 
+button[type="submit"], button.primary {
+    background-color: #007bff;
+    color: white;
+}
+button[type="submit"]:hover, button.primary:hover {
+    background-color: #0056b3;
+    transform: translateY(-1px);
+}
+
+ 
+button:not([type="submit"]):not(.primary) {
+    background-color: #28a745;  
+    color: white;
+}
+button:not([type="submit"]):not(.primary):hover {
+    background-color: #1e7e34;
+    transform: translateY(-1px);
+}
+
+ 
+table {
+    width: 100%;
+    border-collapse: separate; 
+    border-spacing: 0;
+    margin-top: 15px;
+    overflow: hidden;  
+    border-radius: 6px;
+}
+
+th, td {
+    border: none;
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    background-color: #007bff;
+    color: white;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+tr:nth-child(even) {
+    background-color: #f2f2f2;  
+}
+tr:hover {
+    background-color: #e9e9e9;
+}
+ 
+.total-box {
+    background-color: #d1ecf1;  
+    color: #0c5460;
+    padding: 18px;
+    border-radius: 6px;
+    text-align: center;
+    font-size: 1.4em;
+    font-weight: bold;
+    margin-top: 15px;
+    border: 1px solid #bee5eb;
+}
+ 
+.note-danger {
+    font-size: 0.9em;
+    color: #dc3545;
+    margin-top: 10px;
+    text-align: center;
+}
+
+ 
+#teaTable button {
+    background-color: #dc3545;
+    color: white;
+    width: auto;
+    padding: 5px 10px;
+    font-size: 0.9em;
+}
+#teaTable button:hover {
+    background-color: #c82333;
+}
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>☕  Sai Tea Tracker</h1>
+
+    <form id="teaEntryForm">
+        <h2>🗓️ Daily Tea Entry</h2>
+        <p>1 glass: ₹8</p>
+        
+        <div>
+            <label for="entryDate">Date:</label>
+            <input type="date" id="entryDate" required>
+        </div>
+        
+        <div>
+            <label for="teaQuantity">Quantity:</label>
+            <input type="number" id="teaQuantity" min="1" required>
+        </div>
+        
+        <button type="submit">Add Entry</button>
+    </form>
+
+    <div class="section">
+        <h2>💰 Weak Total</h2>
+        
+        <div>
+            <label for="startDate"> Start Date:</label>
+            <input type="date" id="startDate">
+        </div>
+        
+        <div>
+            <label for="endDate">End Date:</label>
+            <input type="date" id="endDate">
+        </div>
+        
+        <button onclick="calculateWeeklyTotal()">Calculate Total</button>
+
+        <div class="total-box">
+            Weak Total: <span id="weeklyTotal">₹0</span>
+        </div>
+
+        <button onclick="markAsPaid()">✅ Mark All As Paid</button>
+        <p style="font-size: 0.9em; color: #dc3545; margin-top: 10px;">Clear The Payment</p>
+    </div>
+
+    <div class="section">
+        <h2>📜All Entries</h2>
+        <table id="teaTable">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                    <th>Total</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    const PRICE_PER_CUP = 8;
+
+     
+    let teaEntries = JSON.parse(localStorage.getItem('teaEntries')) || [];
+
+ 
+    document.getElementById('teaEntryForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const date = document.getElementById('entryDate').value;
+        const quantity = parseInt(document.getElementById('teaQuantity').value);
+
+        if (date && quantity > 0) {
+            const entry = {
+                date: date,
+                quantity: quantity,
+                total: quantity * PRICE_PER_CUP
+            };
+            teaEntries.push(entry);
+            saveAndRender();
+
+             
+            document.getElementById('teaQuantity').value = '';
+             
+            document.getElementById('entryDate').valueAsDate = new Date(); 
+        } else {
+            alert('Plese select The proper Date ');
+        }
+    });
+
+     
+    function saveAndRender() {
+       
+        teaEntries.sort((a, b) => new Date(b.date) - new Date(a.date)); 
+        localStorage.setItem('teaEntries', JSON.stringify(teaEntries));
+        renderTable();
+    }
+
+   
+    function renderTable() {
+        const tbody = document.getElementById('teaTable').querySelector('tbody');
+        tbody.innerHTML = ''; 
+
+        teaEntries.forEach((entry, index) => {
+            const row = tbody.insertRow();
+            row.insertCell().textContent = entry.date;
+            row.insertCell().textContent = entry.quantity;
+            row.insertCell().textContent = `₹${PRICE_PER_CUP}`;
+            row.insertCell().textContent = `₹${entry.total}`;
+
+            const deleteCell = row.insertCell();
+            const deleteButton = document.createElement('button');
+            deleteButton.textContent = 'Delete';
+            deleteButton.onclick = () => deleteEntry(index);
+            deleteCell.appendChild(deleteButton);
+        });
+    }
+ 
+    function deleteEntry(index) {
+        if (confirm('You Are delete This Entry')) {
+            teaEntries.splice(index, 1);
+            saveAndRender();
+        }
+    }
+
+   
+    function calculateWeeklyTotal() {
+        const startDateStr = document.getElementById('startDate').value;
+        const endDateStr = document.getElementById('endDate').value;
+        const weeklyTotalElement = document.getElementById('weeklyTotal');
+
+        if (!startDateStr || !endDateStr) {
+            alert('Please select Start Date And End Date');
+            return;
+        }
+
+        const startDate = new Date(startDateStr);
+        
+        const endDate = new Date(endDateStr);
+        endDate.setDate(endDate.getDate() + 1); 
+
+        let totalAmount = 0;
+        let totalCups = 0;
+
+        teaEntries.forEach(entry => {
+            const entryDate = new Date(entry.date);
+            
+            
+            if (entryDate >= startDate && entryDate < endDate) {
+                totalCups += entry.quantity;
+            }
+        });
+
+        totalAmount = totalCups * PRICE_PER_CUP;
+        weeklyTotalElement.textContent = `₹${totalAmount} (Total ${totalCups} Cup)`;
+
+        if (totalCups === 0) {
+             alert('No entery');
+        } else {
+             alert(`Total In Weak: ₹${totalAmount} (Total ${totalCups} Cup)`);
+        }
+    }
+    
+    
+    function markAsPaid() {
+        const startDateStr = document.getElementById('startDate').value;
+        const endDateStr = document.getElementById('endDate').value;
+
+        if (!startDateStr || !endDateStr) {
+            alert('Please Select Start Date And Date');
+            return;
+        }
+
+        if (confirm(`You Are ${startDateStr} से ${endDateStr} delete all entries`)) {
+            const startDate = new Date(startDateStr);
+            const endDate = new Date(endDateStr);
+            endDate.setDate(endDate.getDate() + 1); 
+
+             
+            teaEntries = teaEntries.filter(entry => {
+                const entryDate = new Date(entry.date);
+                
+                return !(entryDate >= startDate && entryDate < endDate); 
+            });
+
+            saveAndRender();
+            document.getElementById('weeklyTotal').textContent = '₹0';
+            alert('Entery Delete Sucssesfully');
+        }
+    }
+
+    
+    window.onload = function() {
+        renderTable();
+        document.getElementById('entryDate').valueAsDate = new Date();
+    }
+</script>
+
+</body>
+</html>
